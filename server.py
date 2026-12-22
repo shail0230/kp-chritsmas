@@ -163,14 +163,18 @@ def send_interakt_otp(phone, otp):
         'Content-Type': 'application/json',
     })
     try:
-        with urlopen(request, timeout=15) as response:
+        with urlopen(request, timeout=30) as response:
             result = json.loads(response.read() or b'{}')
             if response.status >= 300 or result.get('result') is False:
                 raise RuntimeError('Interakt did not accept the OTP message.')
     except HTTPError as error:
         raise RuntimeError(f'Interakt rejected the OTP request (HTTP {error.code}).') from None
-    except URLError:
-        raise RuntimeError('Could not connect to Interakt. Check the server network and try again.') from None
+    except URLError as error:
+        reason = error.reason
+        print(f'Interakt connection error: {type(reason).__name__}: {reason}', flush=True)
+        raise RuntimeError(
+            f'Could not connect to Interakt ({type(reason).__name__}). Check the server network and try again.'
+        ) from None
 
 
 class Handler(SimpleHTTPRequestHandler):
