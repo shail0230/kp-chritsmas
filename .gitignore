@@ -1,0 +1,9 @@
+entries.sqlite3
+entries.sqlite3-shm
+entries.sqlite3-wal
+entries.json
+.env
+__pycache__/
+*.py[cod]
+.server-run.out
+.server-run.err
